@@ -46,7 +46,7 @@ def decode_int(token_id: int, itos: dict[int, str]):
 def decode_ids(ids: list[int], itos: dict[int, str]):
     """Decode a list of token ids into a string using itos."""
 
-    return ''.join(map(lambda token_id: decode_int(token_id, itos), ids))
+    return ''.join(decode_int(token_id, itos) for token_id in ids)
 
 # Step 8 - make_1d_array
 def make_1d_array(values: list[int | float]):
