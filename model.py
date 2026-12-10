@@ -137,6 +137,9 @@ def elementwise_add(a: NDArray, b: NDArray):
     return a + b
 
 # Step 18 - elementwise_multiply
+import numpy as np
+
+
 def elementwise_multiply(a: NDArray, b: NDArray):
     """Return the elementwise product of two same-shape arrays."""
 
