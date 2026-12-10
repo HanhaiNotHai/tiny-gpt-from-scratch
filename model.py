@@ -101,6 +101,9 @@ def index_element(arr: NDArray, i: int, j: int):
     return arr[i, j]
 
 # Step 14 - slice_row
+import numpy as np
+
+
 def slice_row(arr: NDArray, i: int) -> NDArray:
     """Return row i of a 2D array as a 1D view."""
 
