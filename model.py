@@ -77,6 +77,9 @@ def get_array_dtype(arr: NDArray):
     return arr.dtype
 
 # Step 11 - make_2d_zeros
+import numpy as np
+
+
 def make_2d_zeros(rows: int, cols: int):
     """Return a 2D NumPy array of zeros with shape (rows, cols)."""
 
