@@ -22,7 +22,7 @@ def build_stoi(vocab: list[str]):
 def build_itos(vocab: list[str]):
     """Return a dict mapping each index 0..len(vocab)-1 to its character."""
 
-    return {i: c for i, c in enumerate(vocab)}
+    return dict(enumerate(vocab))
 
 # Step 4 - encode_char
 def encode_char(ch: str, stoi: dict[str, int]):
