@@ -34,7 +34,7 @@ def encode_char(ch: str, stoi: dict[str, int]):
 def encode_string(text: str, stoi: dict[str, int]):
     """Encode a full string into a list of token ids using stoi."""
 
-    return list(map(lambda ch: encode_char(ch, stoi), text))
+    return [encode_char(ch, stoi) for ch in text]
 
 # Step 6 - decode_int
 def decode_int(token_id: int, itos: dict[int, str]):
