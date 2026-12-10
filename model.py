@@ -49,6 +49,9 @@ def decode_ids(ids: list[int], itos: dict[int, str]):
     return ''.join(decode_int(token_id, itos) for token_id in ids)
 
 # Step 8 - make_1d_array
+import numpy as np
+
+
 def make_1d_array(values: list[int | float]):
     """Create a 1D NumPy array from a Python list of numbers."""
 
