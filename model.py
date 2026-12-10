@@ -16,7 +16,7 @@ def build_vocab(text: str):
 def build_stoi(vocab: list[str]):
     """Return a dict mapping each character in vocab to its index."""
 
-    return {c: i for i, c in enumerate(vocab)}
+    return {ch: i for i, ch in enumerate(vocab)}
 
 # Step 3 - build_itos
 def build_itos(vocab: list[str]):
