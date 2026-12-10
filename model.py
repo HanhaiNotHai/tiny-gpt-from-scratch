@@ -119,6 +119,9 @@ def slice_column(arr: NDArray, j: int):
     return arr[:, j]
 
 # Step 16 - slice_subblock
+import numpy as np
+
+
 def slice_subblock(arr: NDArray, r0: int, r1: int, c0: int, c1: int):
     """Return the sub-block arr[r0:r1, c0:c1] of a 2D array."""
 
