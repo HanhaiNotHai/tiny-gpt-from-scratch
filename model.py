@@ -268,7 +268,7 @@ import numpy as np
 def stable_softmax_1d(logits: NDArray):
     """Numerically stable softmax over a 1D logits vector."""
 
-    exps = array_exp(logits - max_along_axis(logits, axis=-1))
+    exps = array_exp(logits - np.max(logits, axis=-1))
     return exps / sum_all(exps)
 
 # Step 33 - stable_softmax_2d_rowwise
@@ -410,10 +410,10 @@ def add_one_smoothing(n_matrix: NDArray):
     return n_matrix + 1
 
 # Step 49 - row_sums_of_counts
-def row_sums_of_counts(n_matrix: NDArray):
+def row_sums_of_counts(n_matrix):
     """Return per-row sums of n_matrix with shape (V, 1)."""
-
-    return sum_keepdims(n_matrix, axis=-1)
+    # TODO: compute per-row sums of the count matrix as a column vector for normalization.
+    pass
 
 # Step 50 - normalize_counts_to_probs
 def normalize_counts_to_probs(n_matrix: NDArray):
