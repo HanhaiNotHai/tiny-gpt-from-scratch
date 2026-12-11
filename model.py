@@ -182,6 +182,9 @@ def array_log(arr: NDArray) -> NDArray[np.floating]:
     return np.log(arr)
 
 # Step 23 - sum_all
+import numpy as np
+
+
 def sum_all(arr: NDArray):
     """Return the sum of every element of arr as a scalar."""
 
