@@ -233,7 +233,10 @@ def transpose_matrix(arr: NDArray):
     return arr.T
 
 # Step 29 - sum_keepdims
-def sum_keepdims(arr: NDArray, axis=None) -> NDArray:
+import numpy as np
+
+
+def sum_keepdims(arr: NDArray, axis):
     """Sum along `axis` while keeping that dimension as size 1."""
 
     return np.sum(arr, axis, keepdims=True)
