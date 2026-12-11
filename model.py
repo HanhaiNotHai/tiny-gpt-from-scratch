@@ -146,6 +146,9 @@ def elementwise_multiply(a: NDArray, b: NDArray):
     return a * b
 
 # Step 19 - scalar_broadcast_add
+import numpy as np
+
+
 def scalar_broadcast_add(arr: NDArray, scalar: int | float):
     """Return a new array equal to arr with scalar added to every element."""
 
