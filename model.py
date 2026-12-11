@@ -327,6 +327,9 @@ def slice_x_at_offset(data: NDArray, i: int, block_size: int):
     return data[i : i + block_size]
 
 # Step 40 - slice_y_at_offset
+import numpy as np
+
+
 def slice_y_at_offset(data: NDArray, i: int, block_size: int):
     """Return the target window of length block_size starting at i+1."""
 
