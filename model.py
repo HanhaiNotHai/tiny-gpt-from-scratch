@@ -371,6 +371,9 @@ def get_batch(data: NDArray, block_size: int, batch_size: int, rng: Generator):
     return stack_x_batch(data, offsets, block_size), stack_y_batch(data, offsets, block_size)
 
 # Step 45 - allocate_count_matrix
+import numpy as np
+
+
 def allocate_count_matrix(vocab_size: int):
     """Allocate a (V, V) integer zero matrix for bigram counts."""
 
