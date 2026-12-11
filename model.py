@@ -218,10 +218,13 @@ def max_along_axis(arr: NDArray, axis):
     return np.max(arr, axis)
 
 # Step 27 - matmul
-def matmul(a: NDArray, b: NDArray) -> NDArray:
+import numpy as np
+
+
+def matmul(a: NDArray, b: NDArray):
     """Return the matrix product a @ b for 2D arrays a (M,K) and b (K,N)."""
 
-    return np.einsum('...mk,...kn->...mn', a, b)
+    return a @ b
 
 # Step 28 - transpose_matrix
 def transpose_matrix(arr: NDArray):
