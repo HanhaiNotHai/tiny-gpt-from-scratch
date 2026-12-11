@@ -200,7 +200,10 @@ def sum_axis0(arr: NDArray):
     return np.sum(arr, axis=0)
 
 # Step 25 - sum_axis1
-def sum_axis1(arr: NDArray) -> NDArray:
+import numpy as np
+
+
+def sum_axis1(arr: NDArray):
     """Sum a 2D array along axis 1, returning a 1D array of row sums."""
 
     return np.sum(arr, axis=1)
