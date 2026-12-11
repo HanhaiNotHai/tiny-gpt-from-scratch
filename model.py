@@ -367,10 +367,8 @@ def stack_y_batch(data: NDArray, offsets: NDArray, block_size: int):
 def get_batch(data: NDArray, block_size: int, batch_size: int, rng: Generator):
     '''package one training batch (X, Y) of shape (batch_size, block_size) from data using rng.'''
 
-    offsets = sample_random_batch_offsets(data.shape[0], block_size, batch_size, rng)
-    X = stack_x_batch(data, offsets, block_size)
-    Y = stack_y_batch(data, offsets, block_size)
-    return X, Y
+    offsets = sample_random_batch_offsets(len(data), block_size, batch_size, rng)
+    return stack_x_batch(data, offsets, block_size), stack_y_batch(data, offsets, block_size)
 
 # Step 45 - allocate_count_matrix
 def allocate_count_matrix(vocab_size: int):
