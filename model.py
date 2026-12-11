@@ -480,12 +480,13 @@ def scale_w_small(w_matrix: NDArray, scale: float):
     return w_matrix * scale
 
 # Step 59 - one_hot_encode_batch
+import numpy as np
+
+
 def one_hot_encode_batch(ids: NDArray, vocab_size: int):
     """Convert a 1D array of token ids into a (N, vocab_size) one-hot matrix."""
 
-    onehot = make_2d_zeros(ids.size, vocab_size)
-    onehot[np.arange(ids.size), ids] = 1
-    return onehot
+    return np.eye(vocab_size)[ids]
 
 # Step 60 - forward_logits_onehot
 def forward_logits_onehot(onehot: NDArray, w_matrix: NDArray):
