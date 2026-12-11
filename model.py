@@ -527,10 +527,13 @@ def gather_correct_token_probs(probs: NDArray, targets: NDArray):
     return probs[np.arange(len(targets)), targets]
 
 # Step 65 - cross_entropy_loss
+import numpy as np
+
+
 def cross_entropy_loss(probs: NDArray, targets: NDArray):
     """Mean negative log-likelihood over a batch."""
 
-    return -np.mean(array_log(gather_correct_token_probs(probs, targets)))
+    return -np.mean(np.log(gather_correct_token_probs(probs, targets)))
 
 # Step 66 - derive_dlogits_on_paper
 def derive_dlogits_on_paper():
