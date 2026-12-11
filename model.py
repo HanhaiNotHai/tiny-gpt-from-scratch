@@ -282,13 +282,14 @@ def stable_softmax_2d_rowwise(logits: NDArray):
     return exps / sum_keepdims(exps, axis=-1)
 
 # Step 34 - read_text_file
-def read_text_file(text_blob):
+def read_text_file(text_blob: str):
     """Return text_blob unchanged after validating it is a non-empty string."""
 
-    if not text_blob:
-        raise ValueError
     if not isinstance(text_blob, str):
         raise TypeError
+
+    if len(text_blob) == 0:
+        raise ValueError
 
     return text_blob
 
