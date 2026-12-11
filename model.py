@@ -272,12 +272,14 @@ def stable_softmax_1d(logits: NDArray):
     return exps / sum_all(exps)
 
 # Step 33 - stable_softmax_2d_rowwise
+import numpy as np
+
+
 def stable_softmax_2d_rowwise(logits: NDArray):
     """Row-wise numerically stable softmax of a 2D logits array."""
 
-    exp_logits = array_exp(logits - max_along_axis(logits, axis=-1)[..., None])
-    sum_exp_logits = sum_keepdims(exp_logits, axis=-1)
-    return exp_logits / sum_exp_logits
+    exps = array_exp(logits - max_along_axis(logits, axis=-1)[..., None])
+    return exps / sum_keepdims(exps, axis=-1)
 
 # Step 34 - read_text_file
 def read_text_file(text_blob):
