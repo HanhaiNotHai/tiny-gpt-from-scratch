@@ -315,7 +315,7 @@ def slice_train_and_val(data: NDArray, split_idx: int):
 def pick_block_size(default_size: int):
     """Return the context length (block_size) for training windows."""
 
-    return 1 if default_size < 1 else default_size
+    return max(default_size, 1)
 
 # Step 39 - slice_x_at_offset
 def slice_x_at_offset(data: NDArray, i: int, block_size: int):
