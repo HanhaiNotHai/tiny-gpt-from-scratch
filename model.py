@@ -155,6 +155,9 @@ def scalar_broadcast_add(arr: NDArray, scalar: int | float):
     return arr + scalar
 
 # Step 20 - vector_matrix_broadcast_add
+import numpy as np
+
+
 def vector_matrix_broadcast_add(matrix: NDArray, vector: NDArray):
     """Add a 1D vector to each row of a 2D matrix via broadcasting."""
 
