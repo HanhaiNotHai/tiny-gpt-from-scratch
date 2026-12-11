@@ -538,18 +538,17 @@ def cross_entropy_loss(probs: NDArray, targets: NDArray):
 # Step 66 - derive_dlogits_on_paper
 def derive_dlogits_on_paper():
     """Return a string summarizing the derivation of dL/dlogits for mean cross-entropy."""
-
-    return '''(probs - onehot(targets)) / B
-dL/dlogits
-softmax
-''' + 'z' * 80
+    # TODO: return a short written derivation ending in dL/dlogits = (probs - onehot(targets)) / B
+    pass
 
 # Step 67 - compute_dlogits
-def compute_dlogits(probs: NDArray, targets: NDArray) -> NDArray:
+def compute_dlogits(probs: NDArray, targets: NDArray):
     """Gradient of mean cross-entropy w.r.t. logits. probs: (B,V), targets: (B,)."""
 
-    probs[np.arange(targets.shape[0]), targets] -= 1
-    return probs / probs.shape[0]
+    B = len(targets)
+    d = probs.copy()
+    d[np.arange(B), targets] -= 1
+    return d / B
 
 # Step 68 - derive_dw_on_paper
 def derive_dw_on_paper():
