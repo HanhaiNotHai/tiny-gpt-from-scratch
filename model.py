@@ -524,7 +524,7 @@ def logits_to_probs_rowwise(logits: NDArray):
 def gather_correct_token_probs(probs: NDArray, targets: NDArray):
     """Return probs[i, targets[i]] for each i, shape (B,)."""
 
-    return probs[np.arange(targets.shape[0]), targets]
+    return probs[np.arange(len(targets)), targets]
 
 # Step 65 - cross_entropy_loss
 def cross_entropy_loss(probs: NDArray, targets: NDArray):
