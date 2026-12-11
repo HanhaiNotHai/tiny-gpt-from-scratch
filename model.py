@@ -495,13 +495,16 @@ def forward_logits_onehot(onehot: NDArray, w_matrix: NDArray):
     return onehot @ w_matrix
 
 # Step 61 - observe_lookup_equivalence
+import numpy as np
+
+
 def observe_lookup_equivalence(w: NDArray, ids: NDArray):
     """Show that one-hot @ W equals W[ids] for a small example.
     Returns a dict with keys 'onehot_result' and 'index_result'.
     """
 
     return {
-        'onehot_result': forward_logits_onehot(one_hot_encode_batch(ids, w.shape[0]), w),
+        'onehot_result': forward_logits_onehot(one_hot_encode_batch(ids, len(w)), w),
         'index_result': w[ids],
     }
 
