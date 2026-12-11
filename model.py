@@ -333,7 +333,7 @@ import numpy as np
 def slice_y_at_offset(data: NDArray, i: int, block_size: int):
     """Return the target window of length block_size starting at i+1."""
 
-    return data[i + 1 : i + 1 + block_size]
+    return slice_x_at_offset(data, i + 1, block_size)
 
 # Step 41 - sample_random_batch_offsets
 from numpy.random import Generator
@@ -355,10 +355,12 @@ def stack_x_batch(data: NDArray, offsets: NDArray, block_size: int):
     return sliding_window_view(data, block_size)[offsets]
 
 # Step 43 - stack_y_batch
-def stack_y_batch(data: NDArray, offsets: NDArray, block_size: int):
-    """Stack per-offset Y windows into a 2D (B, block_size) target matrix."""
+import numpy as np
 
-    return np.stack([slice_y_at_offset(data, i, block_size) for i in offsets])
+def stack_y_batch(data, offsets, block_size):
+    """Stack per-offset Y windows into a 2D (B, block_size) target matrix."""
+    # TODO: for each offset, take the length-block_size slice starting at i+1 and stack rows
+    pass
 
 # Step 44 - get_batch
 def get_batch(data: NDArray, block_size: int, batch_size: int, rng: Generator):
