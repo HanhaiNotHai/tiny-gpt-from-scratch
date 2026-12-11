@@ -242,12 +242,14 @@ def sum_keepdims(arr: NDArray, axis):
     return np.sum(arr, axis, keepdims=True)
 
 # Step 30 - naive_softmax_1d
+import numpy as np
+
+
 def naive_softmax_1d(logits: NDArray):
     """Compute softmax of a 1D logits vector via the direct exp/sum formula."""
 
-    exp_logits = array_exp(logits)
-    sum_exp_logits = sum_keepdims(exp_logits)
-    return exp_logits / sum_exp_logits
+    exps = array_exp(logits)
+    return exps / sum_all(exps)
 
 # Step 31 - softmax_overflow_demo
 def softmax_overflow_demo(large_value: float):
