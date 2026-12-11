@@ -471,6 +471,9 @@ def initialize_w_random(vocab_size: int, rng: Generator):
     return rng.standard_normal((vocab_size, vocab_size))
 
 # Step 58 - scale_w_small
+import numpy as np
+
+
 def scale_w_small(w_matrix: NDArray, scale: float):
     """Return w_matrix scaled by the given small factor."""
 
