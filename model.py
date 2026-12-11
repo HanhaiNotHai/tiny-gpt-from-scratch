@@ -345,10 +345,14 @@ def sample_random_batch_offsets(data_len: int, block_size: int, batch_size: int,
     return rng.integers(0, data_len - block_size, batch_size)
 
 # Step 42 - stack_x_batch
+import numpy as np
+from numpy.lib.stride_tricks import sliding_window_view
+
+
 def stack_x_batch(data: NDArray, offsets: NDArray, block_size: int):
     """Stack per-offset X windows into a 2D batch matrix of shape (B, block_size)."""
 
-    return np.stack([slice_x_at_offset(data, i, block_size) for i in offsets])
+    return sliding_window_view(data, block_size)[offsets]
 
 # Step 43 - stack_y_batch
 def stack_y_batch(data: NDArray, offsets: NDArray, block_size: int):
