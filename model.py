@@ -462,6 +462,9 @@ def average_nll(p_matrix: NDArray, data: NDArray):
     return sum_negative_log_probs(p_matrix, data) / (len(data) - 1)
 
 # Step 57 - initialize_w_random
+import numpy as np
+
+
 def initialize_w_random(vocab_size: int, rng: Generator):
     """Return a (vocab_size, vocab_size) float64 matrix of N(0,1) samples drawn from rng."""
 
