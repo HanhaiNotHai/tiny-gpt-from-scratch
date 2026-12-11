@@ -562,10 +562,13 @@ Row v of dW equals the sum of dlogits[b] over all b with ids[b] == v.
 Implementation: scatter-add dlogits rows into dW at indices ids.'''
 
 # Step 69 - compute_dw_scatter_add
+import numpy as np
+
+
 def compute_dw_scatter_add(ids: NDArray, dlogits: NDArray, vocab_size: int):
     """Scatter-add dlogits rows into dW at positions given by ids."""
 
-    return matmul(one_hot_encode_batch(ids, vocab_size).T, dlogits)
+    return one_hot_encode_batch(ids, vocab_size).T @ dlogits
 
 # Step 70 - sgd_update_w
 def sgd_update_w(w: NDArray, dw: NDArray, learning_rate: float):
