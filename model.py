@@ -252,7 +252,7 @@ def naive_softmax_1d(logits: NDArray):
     return exps / sum_all(exps)
 
 # Step 31 - softmax_overflow_demo
-def softmax_overflow_demo(large_value: float):
+def softmax_overflow_demo(large_value: NDArray):
     """Show that naive exp overflows on a large logit.
 
     Return {'naive_exp': float, 'overflowed': bool}.
