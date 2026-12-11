@@ -444,7 +444,7 @@ def decode_generated_sequence(ids: list[int], itos: dict[int, str]):
     return decode_ids(ids, itos)
 
 # Step 54 - log_prob_of_pair
-def log_prob_of_pair(p_matrix: NDArray, current_id: int, next_id: int):
+def log_prob_of_pair(p_matrix: NDArray, current_id: int, next_id: int) -> float:
     """Return the log probability of a single (current, next) bigram."""
 
     return np.log(p_matrix[current_id, next_id])
