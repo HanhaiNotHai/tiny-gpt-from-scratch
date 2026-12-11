@@ -431,10 +431,11 @@ def sample_next_token(p_matrix: NDArray, current_id: int, rng: Generator):
 def generate_sequence(p_matrix: NDArray, start_id: int, length: int, rng: Generator):
     """Autoregressively sample `length` token ids from a bigram matrix, starting with `start_id`."""
 
-    seq = [start_id]
-    for _ in range(length - 1):
-        seq.append(sample_next_token(p_matrix, seq[-1], rng))
-    return np.array(seq)
+    seq = np.empty(length, dtype=np.int64)
+    seq[0] = start_id
+    for t in range(1, length):
+        seq[t] = sample_next_token(p_matrix, seq[t - 1], rng)
+    return seq
 
 # Step 53 - decode_generated_sequence
 def decode_generated_sequence(ids: list[int] | NDArray, itos: dict[int, str]):
