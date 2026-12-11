@@ -380,11 +380,15 @@ def allocate_count_matrix(vocab_size: int):
     return np.zeros((vocab_size, vocab_size), dtype=np.int64)
 
 # Step 46 - loop_fill_counts
+import numpy as np
+
+
 def loop_fill_counts(n_matrix: NDArray, data: NDArray):
     """Increment n_matrix[curr, next] for every consecutive pair in data."""
 
-    for i, j in zip(data[:-1], data[1:]):
-        n_matrix[i, j] += 1
+    V = n_matrix.shape[0]
+    flat = data[:-1] * V + data[1:]
+    n_matrix += np.bincount(flat, minlength=V * V).reshape(V, V)
     return n_matrix
 
 # Step 47 - vectorize_counts_add_at
