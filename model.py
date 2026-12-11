@@ -438,7 +438,7 @@ def generate_sequence(p_matrix: NDArray, start_id: int, length: int, rng: Genera
     return seq
 
 # Step 53 - decode_generated_sequence
-def decode_generated_sequence(ids: list[int] | NDArray, itos: dict[int, str]):
+def decode_generated_sequence(ids: list[int], itos: dict[int, str]):
     """Decode a generated 1D array/list of token ids into a string via itos."""
 
     return decode_ids(ids, itos)
