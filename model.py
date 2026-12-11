@@ -410,10 +410,10 @@ def add_one_smoothing(n_matrix: NDArray):
     return n_matrix + 1
 
 # Step 49 - row_sums_of_counts
-def row_sums_of_counts(n_matrix):
+def row_sums_of_counts(n_matrix: NDArray):
     """Return per-row sums of n_matrix with shape (V, 1)."""
-    # TODO: compute per-row sums of the count matrix as a column vector for normalization.
-    pass
+
+    return np.sum(n_matrix, axis=-1, keepdims=True)
 
 # Step 50 - normalize_counts_to_probs
 def normalize_counts_to_probs(n_matrix: NDArray):
