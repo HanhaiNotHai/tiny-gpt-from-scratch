@@ -278,7 +278,7 @@ import numpy as np
 def stable_softmax_2d_rowwise(logits: NDArray):
     """Row-wise numerically stable softmax of a 2D logits array."""
 
-    exps = array_exp(logits - max_along_axis(logits, axis=-1)[..., None])
+    exps = array_exp(logits - np.max(logits, axis=-1, keepdims=True))
     return exps / sum_keepdims(exps, axis=-1)
 
 # Step 34 - read_text_file
