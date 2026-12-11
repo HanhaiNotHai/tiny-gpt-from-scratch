@@ -392,6 +392,9 @@ def loop_fill_counts(n_matrix: NDArray, data: NDArray):
     return n_matrix
 
 # Step 47 - vectorize_counts_add_at
+import numpy as np
+
+
 def vectorize_counts_add_at(vocab_size: int, data: NDArray):
     """Build (V, V) bigram counts from a 1D id array using vectorized scatter-add."""
 
