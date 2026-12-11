@@ -173,7 +173,10 @@ def array_exp(arr: NDArray) -> NDArray[np.floating]:
     return np.exp(arr)
 
 # Step 22 - array_log
-def array_log(arr: NDArray):
+import numpy as np
+
+
+def array_log(arr: NDArray) -> NDArray[np.floating]:
     """Return the elementwise natural log of arr (assumes arr > 0)."""
 
     return np.log(arr)
