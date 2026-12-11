@@ -164,7 +164,10 @@ def vector_matrix_broadcast_add(matrix: NDArray, vector: NDArray):
     return matrix + vector
 
 # Step 21 - array_exp
-def array_exp(arr: NDArray):
+import numpy as np
+
+
+def array_exp(arr: NDArray) -> NDArray[np.floating]:
     """Return the elementwise exponential of arr."""
 
     return np.exp(arr)
