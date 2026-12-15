@@ -605,10 +605,8 @@ def train_neural_bigram_loop(
 
     loss_history = []
     for step in range(num_steps):
-        X, Y = get_batch(data, block_size, batch_size, np.random.default_rng())
-        ids = X.reshape(-1)
-        targets = Y.reshape(-1)
-        step_info = run_one_training_step(w, ids, targets, learning_rate)
+        x, y = get_batch(data, block_size, batch_size, np.random.default_rng())
+        step_info = run_one_training_step(w, x.flatten(), y.flatten(), learning_rate)
         w = step_info['w']
         if step % log_every == 0:
             loss_history.append(step_info['loss'])
