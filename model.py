@@ -584,10 +584,10 @@ def run_one_training_step(w: NDArray, ids: NDArray, targets: NDArray, learning_r
     """Run forward, loss, backward, and SGD update once. Return {'w': new_w, 'loss': float}."""
 
     logits = forward_logits_lookup(w, ids)
-    probs = stable_softmax_2d_rowwise(logits)
+    probs = logits_to_probs_rowwise(logits)
     loss = cross_entropy_loss(probs, targets)
     dlogits = compute_dlogits(probs, targets)
-    dw = compute_dw_scatter_add(ids, dlogits, w.shape[0])
+    dw = compute_dw_scatter_add(ids, dlogits, len(w))
     new_w = sgd_update_w(w, dw, learning_rate)
     return {'w': new_w, 'loss': loss}
 
