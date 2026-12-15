@@ -571,6 +571,9 @@ def compute_dw_scatter_add(ids: NDArray, dlogits: NDArray, vocab_size: int):
     return one_hot_encode_batch(ids, vocab_size).T @ dlogits
 
 # Step 70 - sgd_update_w
+import numpy as np
+
+
 def sgd_update_w(w: NDArray, dw: NDArray, learning_rate: float):
     """Apply one SGD step: return w - learning_rate * dw as a new array."""
 
