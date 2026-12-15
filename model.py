@@ -616,13 +616,13 @@ def train_neural_bigram_loop(
 def sample_from_neural_bigram(w: NDArray, start_id: int, num_tokens: int, itos: dict[int, str]):
     """Generate a string by repeatedly sampling from softmax of W[id]."""
 
-    ids = np.empty(num_tokens + 1, dtype=np.int64)
+    arange = np.arange(len(w))
+    ids = np.empty(num_tokens + 1, np.int64)
     ids[0] = start_id
     for i in range(1, num_tokens + 1):
         logits = forward_logits_lookup(w, ids[i - 1 : i])
         probs = logits_to_probs_rowwise(logits)
-        next_id = np.random.choice(np.arange(w.shape[0]), p=probs[0])
-        ids[i] = next_id
+        ids[i] = np.random.choice(arange, p=probs[0])
     return decode_ids(ids, itos)
 
 # Step 74 - linear_forward
